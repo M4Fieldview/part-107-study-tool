@@ -32,8 +32,14 @@
 .tabs{display:flex; gap:2px; margin-top:12px; overflow-x:auto; scrollbar-width:none}
 .tab{background:none; border:0; border-bottom:3px solid transparent; padding:10px 12px; color:var(--muted); font-weight:600; white-space:nowrap}
 .tab:hover{color:var(--ink)}
+.tabs[hidden]{display:none}
+.top.is-home .top-in{padding-bottom:18px}
+.brand{border-radius:8px; transition:opacity .15s}
+.top:not(.is-home) .brand:hover{opacity:.85}
+.top:not(.is-home) .brand:hover span{text-decoration:underline; text-decoration-color:var(--accent); text-decoration-thickness:2px; text-underline-offset:5px}
+.top.is-home .brand{cursor:default}
 .tab[aria-current="page"]{color:var(--ink); border-bottom-color:var(--accent)}
-@media (max-width:480px){.brand img{height:44px}.brand span{font-size:1.35rem}.tab{padding:10px 8px; font-size:.95rem}}
+@media (max-width:480px){.brand img{height:44px}.brand span{font-size:1.35rem}.tabs{gap:0}.tab{padding:10px 8px; font-size:.95rem}}
 .eyebrow{font-family:"Barlow Semi Condensed",sans-serif; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); font-size:.85rem; margin-bottom:4px}
 .mode.misses{border-left:6px solid var(--flag)}
 .mode.misses .go{color:var(--flag)}
@@ -43,6 +49,46 @@ details.ref{background:var(--surface); border:1.5px solid var(--line); border-ra
 details.ref summary{cursor:pointer; font-weight:600}
 details.ref table{margin:10px 0 0}
 .h2row{display:flex; align-items:baseline; justify-content:space-between; gap:12px}
+/* home */
+.callout{display:flex; gap:20px; align-items:center; justify-content:space-between; flex-wrap:wrap; background:var(--surface); border:1.5px solid var(--accent); border-left-width:6px; border-radius:8px; padding:18px 20px; margin:24px 0 28px}
+.callout > div{flex:1 1 360px}
+.callout strong{display:block; font-family:"Barlow Semi Condensed",sans-serif; font-size:1.35rem; margin-bottom:6px}
+.callout p{margin:0 0 8px}
+.callout .small{color:var(--muted); font-size:.9rem; margin:0}
+a.btn{display:inline-block; text-decoration:none; white-space:nowrap}
+.facts{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:14px}
+.facts div{background:var(--surface); border:1.5px solid var(--line); border-radius:8px; padding:12px 14px}
+.facts b{display:block; font-family:"Barlow Semi Condensed",sans-serif; font-size:1.7rem; line-height:1.1; color:var(--accent)}
+.facts span{color:var(--muted); font-size:.88rem}
+@media (max-width:560px){.facts{grid-template-columns:repeat(2,1fr)}}
+.boxes{display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-bottom:44px}
+@media (max-width:560px){.boxes{grid-template-columns:1fr}}
+.box{display:flex; flex-direction:column; align-items:flex-start; gap:8px; text-align:left; background:var(--surface); border:1.5px solid var(--line); border-top:4px solid var(--accent); border-radius:10px; padding:20px; min-height:200px}
+.box:hover{border-color:var(--accent); background:#30353A}
+.box-n{font-family:"Barlow Semi Condensed",sans-serif; font-weight:700; color:var(--accent); letter-spacing:.1em; font-size:.85rem}
+.box strong{font-family:"Barlow Semi Condensed",sans-serif; font-size:1.6rem; line-height:1.1}
+.box-bio{color:var(--muted); font-size:.95rem; flex:1}
+.box-status{font-weight:600; font-size:.9rem; color:var(--accent)}
+.box-status::after{content:" →"}
+.steps{list-style:none; counter-reset:step; padding:0; margin:0 0 40px}
+.steps > li{counter-increment:step; position:relative; padding:0 0 22px 52px; border-left:2px solid var(--line); margin-left:17px}
+.steps > li:last-child{border-left-color:transparent}
+.steps > li::before{content:counter(step); position:absolute; left:-18px; top:-4px; width:34px; height:34px; border-radius:50%; background:var(--accent); color:var(--accent-ink); display:grid; place-items:center; font-family:"Barlow Semi Condensed",sans-serif; font-weight:700}
+.steps strong{display:block; font-size:1.1rem; margin-bottom:4px}
+.steps > li{padding-left:32px}
+.steps p{margin:0 0 8px; color:var(--ink)}
+.steps ul{margin:0 0 8px; padding-left:20px}
+.steps li li{margin-bottom:4px}
+main a{color:var(--accent)}
+main a.btn{color:var(--accent-ink)}
+.shot{margin:10px 0 4px}
+.shot img{display:block; max-width:100%; width:340px; height:auto; border-radius:6px; border:1.5px solid var(--line)}
+.shot figcaption{color:var(--muted); font-size:.85rem; margin-top:6px}
+.linklist{list-style:none; padding:0; margin:0 0 20px; background:var(--surface); border:1.5px solid var(--line); border-radius:8px}
+.linklist li{padding:12px 16px; border-top:1px solid var(--line); display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 16px}
+.linklist li:first-child{border-top:0}
+.linklist a{font-weight:600}
+.linklist span{color:var(--muted); font-size:.92rem}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:inherit}
 body{
@@ -176,7 +222,7 @@ td.num,th.num{text-align:right; font-variant-numeric:tabular-nums}
 <body>
 <header class="top">
   <div class="top-in">
-    <button class="brand" id="brand" aria-label="Part 107 Study Tool, home"><img src="assets/logo.png" alt="" width="272" height="325"><span>PART 107 STUDY TOOL</span></button>
+    <button class="brand" id="brand" aria-label="Part 107 Study Tool, back to home" title="Back to home"><img src="assets/logo.png" alt="" width="272" height="325"><span>PART 107 STUDY TOOL</span></button>
     <nav class="tabs" id="tabs" aria-label="Sections">
       <button class="tab" data-tab="learn">Learn</button>
       <button class="tab" data-tab="cards">Flashcards</button>
@@ -828,7 +874,7 @@ function results(answered, right){
     <table><thead><tr><th>Area</th><th class="num">Correct</th><th class="num">Score</th></tr></thead><tbody>${rows}</tbody></table>
     ${S.mode==="lesson"
       ? `<div class="nav" style="margin-bottom:26px">${nextLesson()? `<button class="btn" id="nextl">Next lesson: ${esc(nextLesson().title)}</button>`:""}<button class="btn ghost" id="again">Retake this quiz</button><button class="btn ghost" id="reread">Reread the lesson</button><button class="link" id="home">All lessons</button></div>`
-      : `<div class="nav" style="margin-bottom:26px"><button class="btn" id="again">Start another</button><button class="btn ghost" id="home">Back to ${({learn:"Learn",cards:"Flashcards",drill:"Drill",test:"Test Yourself"})[TAB]}</button></div>`}
+      : `<div class="nav" style="margin-bottom:26px"><button class="btn" id="again">Start another</button><button class="btn ghost" id="home">Back to ${({home:"Home",learn:"Learn",cards:"Flashcards",drill:"Drill",test:"Test Yourself"})[TAB]}</button></div>`}
     ${misses? `<h2>Questions you missed</h2>${misses}` : `<p>No misses. Nice work.</p>`}`;
   $("#again").onclick = ()=> start(S.mode, S.area);
   if(S.mode==="lesson"){
@@ -859,9 +905,11 @@ function renderCard(){
 }
 
 // ---------- sections (tabs) ----------
-const TABS = ["learn","cards","drill","test"];
-let TAB = TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "learn";
+const TABS = ["home","learn","cards","drill","test"];
+let TAB = TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
 function setTabs(){
+  $("#tabs").hidden = (TAB==="home");
+  document.querySelector(".top").classList.toggle("is-home", TAB==="home");
   document.querySelectorAll("#tabs .tab").forEach(t=>{
     if(t.dataset.tab===TAB) t.setAttribute("aria-current","page"); else t.removeAttribute("aria-current");
   });
@@ -874,13 +922,13 @@ function leaveOk(){
 function go(tab){
   if(!leaveOk()) return;
   TAB = tab;
-  try{ history.replaceState(null, "", "#"+tab); }catch(e){}
+  try{ history.replaceState(null, "", tab==="home"? location.pathname : "#"+tab); }catch(e){}
   home();
 }
 function home(){
   S=null; C=null; clearInterval(timerId);
   setTabs();
-  ({learn:learnView, cards:cardsView, drill:drillView, test:testView})[TAB]();
+  ({home:homeView, learn:learnView, cards:cardsView, drill:drillView, test:testView})[TAB]();
   window.scrollTo(0,0);
 }
 const statRow = items => `<div class="stats">${items.map(([v,l])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join("")}</div>`;
@@ -891,6 +939,127 @@ function footer(figs){
 function wireFooter(){
   if($("#figs")) $("#figs").onclick = ()=>{ P.figs = (P.figs===false); save(); home(); };
   $("#reset").onclick = ()=>{ if(confirm("Clear all saved progress, including lessons and test history?")){ P={stats:{},misses:[],history:[],lessons:{}}; save(); home(); } };
+}
+
+// Home: overview, Drone Launch Academy, progress snapshot, section boxes, getting-certified resources
+const DLA = "https://courses.dronelaunchacademy.com/";
+const IACRA = "https://iacra.faa.gov/IACRA/Default.aspx";
+const PSI = "https://faa.psiexams.com/faa/login";
+const RECURRENT = "https://www.faasafety.gov/gslac/ALC/CourseLanding.aspx?cID=677";
+const ext = (href, text) => `<a href="${href}" target="_blank" rel="noopener">${text}</a>`;
+function homeView(){
+  const o = overall();
+  const nm = P.misses.filter(id=>QMAP[id]).length;
+  const lessonsDone = LESSONS.filter(l=>P.lessons[l.id] && P.lessons[l.id].done).length;
+  const tests = P.history.filter(h=>h.mode==="test");
+  const pcts = tests.map(h=>Math.round(h.right/h.total*100));
+  const nx = nextLesson();
+  const started = o.uniq>0 || lessonsDone>0 || P.history.length>0;
+
+  // one suggested next step, based on where they are
+  let next;
+  if(!started) next = {label:"Start Lesson 1", sub:"Begin the guided course", act:()=>lesson(LESSONS[0].id,0)};
+  else if(nx && lessonsDone < LESSONS.length) next = {label:`${lessonsDone?"Continue":"Start"} Lesson ${LESSONS.indexOf(nx)+1}`, sub:esc(nx.title), act:()=>lesson(nx.id,0)};
+  else if(nm >= 5) next = {label:"Work on your misses", sub:`${nm} questions to clear`, act:()=>{ TAB="drill"; setTabs(); start("review"); }};
+  else next = {label:"Take a full practice test", sub:"60 questions, 2-hour timer", act:()=>{ TAB="test"; setTabs(); start("test"); }};
+
+  const snapshot = started
+    ? `${statRow([
+        [`${lessonsDone} / ${LESSONS.length}`,"lessons done"],
+        [`${o.uniq} / ${Q.length}`,"questions seen"],
+        [o.pct===null?"—":o.pct+"%","overall accuracy"],
+        [nm,"misses to work on"],
+        [pcts.length? pcts[0]+"%":"—", pcts.length? "last full test":"no full tests yet"]
+      ])}`
+    : `<p class="sub" style="margin:14px 0 18px">No progress yet. As you study, your lessons, accuracy and test scores show up here. Everything saves in this browser automatically, with no account needed.</p>`;
+
+  const box = (tab, n, title, bio, status) => `
+    <button class="box" data-go="${tab}">
+      <span class="box-n">${n}</span>
+      <strong>${title}</strong>
+      <span class="box-bio">${bio}</span>
+      <span class="box-status">${status}</span>
+    </button>`;
+
+  app.innerHTML = `
+    <div class="eyebrow">Welcome</div>
+    <h1>Get ready for your Part 107 test</h1>
+    <p class="sub">A free study tool for anyone at the company preparing for the FAA Remote Pilot knowledge test. Use it to practice while you take the course and to review once you’ve finished it.</p>
+
+    <div class="callout">
+      <div>
+        <strong>Start with Drone Launch Academy</strong>
+        <p>Drone Launch Academy is your main course, and we provide it to everyone signed up for the test. Work through it first. This site is <b>extra practice</b> alongside the course and for review after you finish it, <b>not a replacement</b> for it.</p>
+        <p class="small">Don’t have your login? Ask whoever signed you up for the test.</p>
+      </div>
+      <a class="btn" href="${DLA}" target="_blank" rel="noopener">Open Drone Launch Academy ↗</a>
+    </div>
+
+    <div class="facts">
+      <div><b>60</b><span>multiple-choice questions</span></div>
+      <div><b>2 hrs</b><span>to finish</span></div>
+      <div><b>70%</b><span>to pass</span></div>
+      <div><b>24 mo</b><span>until recurrent training</span></div>
+    </div>
+    <p class="sub" style="margin-bottom:34px">The exam is the FAA’s <b>Unmanned Aircraft General – Small (UAG)</b> knowledge test, taken in person at a PSI testing center. The center gives you the FAA testing supplement, the same book of charts and figures this site’s figure questions use.</p>
+
+    <div class="h2row"><h2>Your progress</h2>${started? `<button class="link" id="reset2">Reset</button>`:""}</div>
+    ${snapshot}
+    <div class="modes" style="margin-bottom:40px"><button class="mode course" id="nextstep"><span><strong>${next.label}</strong><small>${next.sub}</small></span><span class="go">Go</span></button></div>
+
+    <h2>Study sections</h2>
+    <p class="sub" style="margin-bottom:16px">Suggested path: finish Drone Launch Academy, go through Learn, use Drill and Flashcards on your weak spots, then Test Yourself until you score 85% or better twice in a row.</p>
+    <div class="boxes">
+      ${box("learn","01","Learn",`${LESSONS.length} short lessons covering every topic on the test, each followed by a quiz. A good review of what you covered in Drone Launch Academy.`, lessonsDone? `${lessonsDone} of ${LESSONS.length} lessons done` : "Start with Lesson 1")}
+      ${box("cards","02","Flashcards",`${CARDS.length} cards for the numbers the test loves: altitudes, distances, deadlines and weather minimums. Includes a one-page cheat sheet.`, "Quick review anytime")}
+      ${box("drill","03","Drill",`Pick one test area, like airspace or weather, and practice until it sticks. Questions you miss anywhere on the site collect here to work on.`, nm? `${nm} miss${nm>1?"es":""} to work on` : `${Object.keys(AREAS).length} test areas`)}
+      ${box("test","04","Test Yourself",`A Quick 10 for a fast check, or a full 60-question practice test with a 2-hour timer, weighted like the real exam.`, pcts.length? `Best full test: ${Math.max(...pcts)}%` : "Try it when you’re ready")}
+    </div>
+
+    <h2 id="certified">Getting certified, step by step</h2>
+    <ol class="steps">
+      <li><strong>Complete Drone Launch Academy</strong>
+        <p>Work through the ${ext(DLA,"Drone Launch Academy course")} and use this site for extra practice.</p></li>
+      <li><strong>Create an IACRA account to get your FTN</strong>
+        <p>While you study, register at ${ext(IACRA,"IACRA")}, the FAA’s certification site. You’ll get an email with your <b>FAA Tracking Number (FTN)</b>. You need the FTN to book the exam, so do this first.</p></li>
+      <li><strong>Schedule your exam with PSI</strong>
+        <p>Use your FTN to create an account at ${ext(PSI,"PSI’s FAA testing site")}, then pick a testing center near you. You’ll get a confirmation email with instructions and directions.</p></li>
+      <li><strong>Bring the right ID on test day</strong>
+        <p>Your ID must be valid and current, and show your <b>photo, date of birth, signature and residential address</b>.</p>
+        <ul>
+          <li><b>U.S. citizens and resident aliens:</b> a state, territory or government-issued ID (like a driver’s license or military ID), a passport, or an alien residency card.</li>
+          <li><b>Non-U.S. citizens:</b> a passport, plus a U.S. driver’s license or a government-issued ID.</li>
+        </ul></li>
+      <li><strong>Pass the test, then apply for your certificate</strong>
+        <p>Log back in to ${ext(IACRA,"IACRA")} and fill out FAA Form 8710-13:</p>
+        <ul>
+          <li>Start New Application → Application Type: <b>Pilot</b> → Certifications: <b>Remote Pilot</b> → Other Path Information → Start Application.</li>
+          <li>When prompted, enter the <b>17-digit Knowledge Test Exam ID</b> from your test report. It can take up to 48 hours after your test to show up in IACRA.</li>
+          <li>Sign the application electronically and submit it.</li>
+        </ul>
+        <figure class="shot"><img src="assets/iacra-start-application.png" alt="IACRA Start Application screen with Pilot selected and Remote Pilot - Initial chosen under Pilot Certifications" width="421" height="490" loading="lazy"><figcaption>What the IACRA application screen looks like</figcaption></figure></li>
+      <li><strong>Print your temporary certificate</strong>
+        <p>After a TSA background check, you’ll get an email with instructions to print a <b>temporary Remote Pilot Certificate</b> from IACRA. Your permanent card comes by mail. Keep your certificate on you whenever you fly.</p></li>
+      <li><strong>Stay current every 24 months</strong>
+        <p>Your certificate doesn’t expire, but to keep flying you need to complete the free ${ext(RECURRENT,"Part 107 Small UAS Recurrent training")} every 24 months. Print the completion certificate and keep it with you.</p></li>
+    </ol>
+
+    <h2>Helpful links</h2>
+    <ul class="linklist">
+      <li>${ext(DLA,"Drone Launch Academy")}<span>Your main study course</span></li>
+      <li>${ext(IACRA,"IACRA")}<span>Get your FTN, and apply for your certificate after the test</span></li>
+      <li>${ext(PSI,"PSI FAA testing")}<span>Schedule your knowledge test</span></li>
+      <li>${ext(SUPP,"FAA testing supplement (PDF)")}<span>The charts and figures used on the real test</span></li>
+      <li>${ext("https://www.faa.gov/training_testing/testing/acs/uas_acs.pdf","Remote Pilot Airman Certification Standards (PDF)")}<span>The FAA’s official list of what the test covers</span></li>
+      <li>${ext("https://www.faa.gov/uas/commercial_operators/become_a_drone_pilot","FAA: Become a drone pilot")}<span>The FAA’s overview of the whole process</span></li>
+      <li>${ext(RECURRENT,"Part 107 recurrent training")}<span>Free online course, due every 24 months</span></li>
+    </ul>
+    ${footer(false)}`;
+
+  app.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+  $("#nextstep").onclick = next.act;
+  if($("#reset2")) $("#reset2").onclick = ()=> $("#reset").click();
+  wireFooter();
 }
 
 // Learn: the guided course
@@ -998,7 +1167,7 @@ function lesson(id, step){
 }
 
 document.querySelectorAll("#tabs .tab").forEach(t=>t.onclick=()=>go(t.dataset.tab));
-$("#brand").onclick = ()=> go("learn");
+$("#brand").onclick = ()=> go("home");
 home();
 </script>
 </body>
