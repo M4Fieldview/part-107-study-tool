@@ -63,9 +63,8 @@ a.btn{display:inline-block; text-decoration:none; white-space:nowrap}
 @media (max-width:560px){.facts{grid-template-columns:repeat(2,1fr)}}
 .boxes{display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-bottom:44px}
 @media (max-width:560px){.boxes{grid-template-columns:1fr}}
-.box{display:flex; flex-direction:column; align-items:flex-start; gap:8px; text-align:left; background:var(--surface); border:1.5px solid var(--line); border-top:4px solid var(--accent); border-radius:10px; padding:20px; min-height:200px}
+.box{display:flex; flex-direction:column; align-items:flex-start; gap:8px; text-align:left; background:var(--surface); border:1.5px solid var(--line); border-top:4px solid var(--accent); border-radius:10px; padding:20px; min-height:170px}
 .box:hover{border-color:var(--accent); background:#30353A}
-.box-n{font-family:"Barlow Semi Condensed",sans-serif; font-weight:700; color:var(--accent); letter-spacing:.1em; font-size:.85rem}
 .box strong{font-family:"Barlow Semi Condensed",sans-serif; font-size:1.6rem; line-height:1.1}
 .box-bio{color:var(--muted); font-size:.95rem; flex:1}
 .box-status{font-weight:600; font-size:.9rem; color:var(--accent)}
@@ -956,10 +955,10 @@ function homeView(){
   const nx = nextLesson();
   const started = o.uniq>0 || lessonsDone>0 || P.history.length>0;
 
-  // one suggested next step, based on where they are
-  let next;
-  if(!started) next = {label:"Start Lesson 1", sub:"Begin the guided course", act:()=>lesson(LESSONS[0].id,0)};
-  else if(nx && lessonsDone < LESSONS.length) next = {label:`${lessonsDone?"Continue":"Start"} Lesson ${LESSONS.indexOf(nx)+1}`, sub:esc(nx.title), act:()=>lesson(nx.id,0)};
+  // one suggested next step once they've studied; only points to the course if they've started it
+  let next = null;
+  if(!started) next = null;
+  else if(nx && lessonsDone>0) next = {label:`Continue Lesson ${LESSONS.indexOf(nx)+1}`, sub:esc(nx.title), act:()=>lesson(nx.id,0)};
   else if(nm >= 5) next = {label:"Work on your misses", sub:`${nm} questions to clear`, act:()=>{ TAB="drill"; setTabs(); start("review"); }};
   else next = {label:"Take a full practice test", sub:"60 questions, 2-hour timer", act:()=>{ TAB="test"; setTabs(); start("test"); }};
 
@@ -973,9 +972,8 @@ function homeView(){
       ])}`
     : `<p class="sub" style="margin:14px 0 18px">No progress yet. As you study, your lessons, accuracy and test scores show up here. Everything saves in this browser automatically, with no account needed.</p>`;
 
-  const box = (tab, n, title, bio, status) => `
+  const box = (tab, title, bio, status) => `
     <button class="box" data-go="${tab}">
-      <span class="box-n">${n}</span>
       <strong>${title}</strong>
       <span class="box-bio">${bio}</span>
       <span class="box-status">${status}</span>
@@ -990,31 +988,31 @@ function homeView(){
       <div>
         <strong>Start with Drone Launch Academy</strong>
         <p>Drone Launch Academy is your main course, and we provide it to everyone signed up for the test. Work through it first. This site is <b>extra practice</b> alongside the course and for review after you finish it, <b>not a replacement</b> for it.</p>
-        <p class="small">Don’t have your login? Ask whoever signed you up for the test.</p>
+        <p class="small">Login info is in the <b>Drone - M4</b> folder on Egnyte.</p>
       </div>
       <a class="btn" href="${DLA}" target="_blank" rel="noopener">Open Drone Launch Academy ↗</a>
     </div>
 
+    <h2>Study sections</h2>
+    <div class="boxes">
+      ${box("learn","Learn",`${LESSONS.length} short lessons covering every topic on the test, each followed by a quiz. A good review of what you covered in Drone Launch Academy.`, lessonsDone? `${lessonsDone} of ${LESSONS.length} lessons done` : "Start with Lesson 1")}
+      ${box("cards","Flashcards",`${CARDS.length} cards for the numbers the test loves: altitudes, distances, deadlines and weather minimums. Includes a one-page cheat sheet.`, "Quick review anytime")}
+      ${box("drill","Drill",`Pick one test area, like airspace or weather, and practice until it sticks. Questions you miss anywhere on the site collect here to work on.`, nm? `${nm} miss${nm>1?"es":""} to work on` : `${Object.keys(AREAS).length} test areas`)}
+      ${box("test","Test Yourself",`A Quick 10 for a fast check, or a full 60-question practice test with a 2-hour timer, weighted like the real exam.`, pcts.length? `Best full test: ${Math.max(...pcts)}%` : "Try it when you’re ready")}
+    </div>
+
+    <div class="h2row"><h2>Your progress</h2>${started? `<button class="link" id="reset2">Reset</button>`:""}</div>
+    ${snapshot}
+    ${next? `<div class="modes" style="margin-bottom:44px"><button class="mode course" id="nextstep"><span><strong>${next.label}</strong><small>${next.sub}</small></span><span class="go">Go</span></button></div>` : `<div style="margin-bottom:44px"></div>`}
+
+    <h2>About the test</h2>
     <div class="facts">
       <div><b>60</b><span>multiple-choice questions</span></div>
       <div><b>2 hrs</b><span>to finish</span></div>
       <div><b>70%</b><span>to pass</span></div>
       <div><b>24 mo</b><span>until recurrent training</span></div>
     </div>
-    <p class="sub" style="margin-bottom:34px">The exam is the FAA’s <b>Unmanned Aircraft General – Small (UAG)</b> knowledge test, taken in person at a PSI testing center. The center gives you the FAA testing supplement, the same book of charts and figures this site’s figure questions use.</p>
-
-    <div class="h2row"><h2>Your progress</h2>${started? `<button class="link" id="reset2">Reset</button>`:""}</div>
-    ${snapshot}
-    <div class="modes" style="margin-bottom:40px"><button class="mode course" id="nextstep"><span><strong>${next.label}</strong><small>${next.sub}</small></span><span class="go">Go</span></button></div>
-
-    <h2>Study sections</h2>
-    <p class="sub" style="margin-bottom:16px">Suggested path: finish Drone Launch Academy, go through Learn, use Drill and Flashcards on your weak spots, then Test Yourself until you score 85% or better twice in a row.</p>
-    <div class="boxes">
-      ${box("learn","01","Learn",`${LESSONS.length} short lessons covering every topic on the test, each followed by a quiz. A good review of what you covered in Drone Launch Academy.`, lessonsDone? `${lessonsDone} of ${LESSONS.length} lessons done` : "Start with Lesson 1")}
-      ${box("cards","02","Flashcards",`${CARDS.length} cards for the numbers the test loves: altitudes, distances, deadlines and weather minimums. Includes a one-page cheat sheet.`, "Quick review anytime")}
-      ${box("drill","03","Drill",`Pick one test area, like airspace or weather, and practice until it sticks. Questions you miss anywhere on the site collect here to work on.`, nm? `${nm} miss${nm>1?"es":""} to work on` : `${Object.keys(AREAS).length} test areas`)}
-      ${box("test","04","Test Yourself",`A Quick 10 for a fast check, or a full 60-question practice test with a 2-hour timer, weighted like the real exam.`, pcts.length? `Best full test: ${Math.max(...pcts)}%` : "Try it when you’re ready")}
-    </div>
+    <p class="sub" style="margin-bottom:40px">The exam is the FAA’s <b>Unmanned Aircraft General – Small (UAG)</b> knowledge test, taken in person at a PSI testing center. The center gives you the FAA testing supplement, the same book of charts and figures this site’s figure questions use.</p>
 
     <h2 id="certified">Getting certified, step by step</h2>
     <ol class="steps">
@@ -1057,7 +1055,7 @@ function homeView(){
     ${footer(false)}`;
 
   app.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
-  $("#nextstep").onclick = next.act;
+  if(next) $("#nextstep").onclick = next.act;
   if($("#reset2")) $("#reset2").onclick = ()=> $("#reset").click();
   wireFooter();
 }
