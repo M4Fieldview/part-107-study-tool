@@ -6,8 +6,8 @@
 <title>Part 107 Study Tool</title>
 <meta name="description" content="Free study tool for the FAA Part 107 Remote Pilot knowledge test: guided lessons, flashcards, topic drills and timed practice tests.">
 <meta name="theme-color" content="#16181A">
-<link rel="icon" type="image/png" href="assets/logo.png">
-<link rel="apple-touch-icon" href="assets/logo.png">
+<link rel="icon" type="image/png" href="assets/logo-drone.png">
+<link rel="apple-touch-icon" href="assets/logo-drone.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
@@ -27,7 +27,7 @@
 .top{background:var(--banner); border-top:4px solid var(--accent); border-bottom:1px solid var(--line)}
 .top-in{max-width:760px; margin:0 auto; padding:18px 20px 6px}
 .brand{display:flex; align-items:center; gap:16px; background:none; border:0; padding:0; color:var(--ink); text-align:left}
-.brand img{height:56px; width:auto; display:block}
+.brand img{height:76px; width:auto; display:block}
 .brand span{font-family:"Barlow Semi Condensed","Barlow",sans-serif; font-weight:700; font-size:1.75rem; letter-spacing:.07em; line-height:1.05}
 .tabs{display:flex; gap:2px; margin-top:12px; overflow-x:auto; scrollbar-width:none}
 .tab{background:none; border:0; border-bottom:3px solid transparent; padding:10px 12px; color:var(--muted); font-weight:600; white-space:nowrap}
@@ -39,7 +39,7 @@
 .top:not(.is-home) .brand:hover span{text-decoration:underline; text-decoration-color:var(--accent); text-decoration-thickness:2px; text-underline-offset:5px}
 .top.is-home .brand{cursor:default}
 .tab[aria-current="page"]{color:var(--ink); border-bottom-color:var(--accent)}
-@media (max-width:480px){.brand img{height:44px}.brand span{font-size:1.35rem}.tabs{gap:0}.tab{padding:10px 8px; font-size:.95rem}}
+@media (max-width:480px){.brand img{height:58px}.brand span{font-size:1.35rem}.tabs{gap:0}.tab{padding:10px 8px; font-size:.95rem}}
 .eyebrow{font-family:"Barlow Semi Condensed",sans-serif; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); font-size:.85rem; margin-bottom:4px}
 .mode.misses{border-left:6px solid var(--flag)}
 .mode.misses .go{color:var(--flag)}
@@ -221,7 +221,7 @@ td.num,th.num{text-align:right; font-variant-numeric:tabular-nums}
 <body>
 <header class="top">
   <div class="top-in">
-    <button class="brand" id="brand" aria-label="Part 107 Study Tool, back to home" title="Back to home"><img src="assets/logo.png" alt="" width="272" height="325"><span>PART 107 STUDY TOOL</span></button>
+    <button class="brand" id="brand" aria-label="Part 107 Study Tool, back to home" title="Back to home"><img src="assets/logo-drone.png" alt="" width="284" height="325"><span>PART 107 STUDY TOOL</span></button>
     <nav class="tabs" id="tabs" aria-label="Sections">
       <button class="tab" data-tab="learn">Learn</button>
       <button class="tab" data-tab="cards">Flashcards</button>
