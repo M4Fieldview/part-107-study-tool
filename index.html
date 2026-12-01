@@ -3,36 +3,46 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Part 107 practice</title>
+<title>Part 107 Study Tool</title>
+<meta name="description" content="Free study tool for the FAA Part 107 Remote Pilot knowledge test: guided lessons, flashcards, topic drills and timed practice tests.">
+<meta name="theme-color" content="#16181A">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="apple-touch-icon" href="assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#EEF2EC; --surface:#FFFFFF; --ink:#18202B; --muted:#5A6472; --line:#CCD5CB;
-  --blue:#1E56A0; --magenta:#A3307A; --good:#2B7A4B; --bad:#B3261E; --goodbg:#E3F1E8; --badbg:#F8E4E2;
-  --grid:rgba(30,86,160,.07);
-  --reg:#1E56A0; --air:#A3307A; --wx:#1F7A80; --load:#8A6A2B; --ops:#4C7A2E;
-  color-scheme:light;
+  /* company theme: dark grey, white text, brand green #99AB63 accents */
+  --paper:#1F2225; --surface:#2A2E32; --banner:#16181A; --ink:#F5F6F3; --muted:#A8AEB4; --line:#3D4248;
+  --accent:#99AB63; --accent-ink:#15180E; --flag:#E2B85C;
+  --good:#7DCB92; --bad:#F08A80; --goodbg:#21352A; --badbg:#3E2627;
+  --grid:rgba(255,255,255,.022);
+  --reg:#7EA8E8; --air:#E07BBE; --wx:#5CC3C9; --load:#E0975E; --ops:#B9A2EC;
+  color-scheme:dark;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
 }
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --paper:#11171F; --surface:#18212C; --ink:#E5EAF0; --muted:#9AA5B3; --line:#2B3746;
-    --blue:#7EA8E8; --magenta:#E07BBE; --good:#6BC793; --bad:#F08A80; --goodbg:#18342A; --badbg:#3A1F1F;
-    --grid:rgba(126,168,232,.06);
-    --reg:#7EA8E8; --air:#E07BBE; --wx:#5CC3C9; --load:#D2AE62; --ops:#93C76B;
-    color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --paper:#11171F; --surface:#18212C; --ink:#E5EAF0; --muted:#9AA5B3; --line:#2B3746;
-  --blue:#7EA8E8; --magenta:#E07BBE; --good:#6BC793; --bad:#F08A80; --goodbg:#18342A; --badbg:#3A1F1F;
-  --grid:rgba(126,168,232,.06);
-  --reg:#7EA8E8; --air:#E07BBE; --wx:#5CC3C9; --load:#D2AE62; --ops:#93C76B;
-  color-scheme:dark;
-}
+/* banner + tabs */
+.top{background:var(--banner); border-top:4px solid var(--accent); border-bottom:1px solid var(--line)}
+.top-in{max-width:760px; margin:0 auto; padding:18px 20px 6px}
+.brand{display:flex; align-items:center; gap:16px; background:none; border:0; padding:0; color:var(--ink); text-align:left}
+.brand img{height:56px; width:auto; display:block}
+.brand span{font-family:"Barlow Semi Condensed","Barlow",sans-serif; font-weight:700; font-size:1.75rem; letter-spacing:.07em; line-height:1.05}
+.tabs{display:flex; gap:2px; margin-top:12px; overflow-x:auto; scrollbar-width:none}
+.tab{background:none; border:0; border-bottom:3px solid transparent; padding:10px 12px; color:var(--muted); font-weight:600; white-space:nowrap}
+.tab:hover{color:var(--ink)}
+.tab[aria-current="page"]{color:var(--ink); border-bottom-color:var(--accent)}
+@media (max-width:480px){.brand img{height:44px}.brand span{font-size:1.35rem}.tab{padding:10px 8px; font-size:.95rem}}
+.eyebrow{font-family:"Barlow Semi Condensed",sans-serif; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); font-size:.85rem; margin-bottom:4px}
+.mode.misses{border-left:6px solid var(--flag)}
+.mode.misses .go{color:var(--flag)}
+.mode:disabled{opacity:.6; cursor:default}
+.mode:disabled:hover{border-color:var(--line)}
+details.ref{background:var(--surface); border:1.5px solid var(--line); border-radius:8px; padding:12px 16px; margin-bottom:36px}
+details.ref summary{cursor:pointer; font-weight:600}
+details.ref table{margin:10px 0 0}
+.h2row{display:flex; align-items:baseline; justify-content:space-between; gap:12px}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:inherit}
 body{
@@ -51,10 +61,9 @@ h2{font-size:1.45rem; font-weight:600; margin-bottom:12px}
 p{margin:0 0 12px}
 .sub{color:var(--muted); max-width:58ch; margin-top:8px}
 button{font:inherit; color:inherit; cursor:pointer}
-button:focus-visible,a:focus-visible{outline:3px solid var(--blue); outline-offset:2px}
-.btn{background:var(--blue); color:#fff; border:0; border-radius:6px; padding:11px 18px; font-weight:600}
-:root[data-theme="dark"] .btn{color:#0E1620}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{color:#0E1620}}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+.btn{background:var(--accent); color:var(--accent-ink); border:0; border-radius:6px; padding:11px 18px; font-weight:600}
+.btn:hover:not(:disabled){filter:brightness(1.08)}
 .btn.ghost{background:transparent; color:var(--ink); border:1.5px solid var(--line)}
 .btn:disabled{opacity:.45; cursor:default}
 .link{background:none; border:0; color:var(--muted); text-decoration:underline; padding:0}
@@ -66,11 +75,11 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--blue); outline-offs
 .modes{display:grid; gap:10px; margin-bottom:36px}
 .mode{display:flex; align-items:center; justify-content:space-between; gap:16px; text-align:left;
   background:var(--surface); border:1.5px solid var(--line); border-radius:8px; padding:16px 18px; width:100%}
-.mode:hover{border-color:var(--blue)}
-.mode.primary{border-left:6px solid var(--blue)}
+.mode:hover{border-color:var(--accent)}
+.mode.primary{border-left:6px solid var(--accent)}
 .mode strong{display:block; font-size:1.08rem}
 .mode small{color:var(--muted); font-size:.92rem}
-.mode .go{font-weight:600; color:var(--blue); white-space:nowrap}
+.mode .go{font-weight:600; color:var(--accent); white-space:nowrap}
 
 .areas{background:var(--surface); border:1.5px solid var(--line); border-radius:8px; margin-bottom:36px}
 .area{display:grid; grid-template-columns:1fr 120px auto; align-items:center; gap:14px; padding:13px 16px; border-top:1px solid var(--line)}
@@ -91,17 +100,17 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--blue); outline-offs
 .qtop{position:sticky; top:env(safe-area-inset-top,0px); z-index:5; background:var(--paper); padding:12px 0; display:flex; align-items:center; justify-content:space-between; gap:12px; border-bottom:1.5px solid var(--line); margin-bottom:22px}
 body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:10; background:var(--paper)}
 .progress{flex:1; height:6px; background:var(--line); border-radius:3px; overflow:hidden}
-.progress i{display:block; height:100%; background:var(--blue)}
+.progress i{display:block; height:100%; background:var(--accent)}
 .timer{font-family:"Barlow Semi Condensed",sans-serif; font-weight:600; font-variant-numeric:tabular-nums}
 .timer.low{color:var(--bad)}
 .tag{display:inline-flex; align-items:center; gap:7px; font-size:.9rem; color:var(--muted); margin-bottom:10px}
 .qtext{font-size:1.3rem; font-weight:500; line-height:1.4; margin-bottom:20px; max-width:62ch}
 .opts{display:grid; gap:10px; margin-bottom:18px}
 .opt{display:flex; gap:14px; align-items:flex-start; text-align:left; width:100%; background:var(--surface); border:1.5px solid var(--line); border-radius:8px; padding:14px 16px}
-.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt:hover:not(:disabled){border-color:var(--accent)}
 .opt .letter{font-family:"Barlow Semi Condensed",sans-serif; font-weight:700; width:26px; height:26px; flex:none; border-radius:50%; border:1.5px solid var(--line); display:grid; place-items:center; font-size:.9rem}
-.opt.sel{border-color:var(--blue); box-shadow:inset 0 0 0 1px var(--blue)}
-.opt.sel .letter{background:var(--blue); border-color:var(--blue); color:var(--surface)}
+.opt.sel{border-color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent)}
+.opt.sel .letter{background:var(--accent); border-color:var(--accent); color:var(--surface)}
 .opt.right{border-color:var(--good); background:var(--goodbg)}
 .opt.right .letter{background:var(--good); border-color:var(--good); color:var(--surface)}
 .opt.wrong{border-color:var(--bad); background:var(--badbg)}
@@ -112,12 +121,12 @@ body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-in
 .explain b{display:block; margin-bottom:4px}
 .nav{display:flex; gap:10px; justify-content:space-between; flex-wrap:wrap; align-items:center}
 .flag{background:none; border:1.5px solid var(--line); border-radius:6px; padding:9px 14px}
-.flag.on{border-color:var(--magenta); color:var(--magenta); font-weight:600}
+.flag.on{border-color:var(--flag); color:var(--flag); font-weight:600}
 .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(38px,1fr)); gap:6px; margin-top:26px}
 .grid button{border:1.5px solid var(--line); background:var(--surface); border-radius:5px; padding:6px 0; font-size:.85rem; font-variant-numeric:tabular-nums}
 .grid button.done{background:var(--line)}
-.grid button.cur{border-color:var(--blue); font-weight:700}
-.grid button.flagged{border-color:var(--magenta); color:var(--magenta)}
+.grid button.cur{border-color:var(--accent); font-weight:700}
+.grid button.flagged{border-color:var(--flag); color:var(--flag)}
 
 /* results */
 .score{display:flex; align-items:baseline; gap:16px; flex-wrap:wrap; margin:10px 0 6px}
@@ -135,7 +144,7 @@ td.num,th.num{text-align:right; font-variant-numeric:tabular-nums}
 .card{perspective:1200px; margin:10px 0 18px}
 .card button{width:100%; min-height:220px; background:var(--surface); border:1.5px solid var(--line); border-radius:10px; padding:28px; display:grid; place-items:center; text-align:center}
 .card .front{font-size:1.3rem; font-weight:500; max-width:40ch}
-.card .back{font-family:"Barlow Semi Condensed",sans-serif; font-size:2.3rem; font-weight:700; color:var(--blue)}
+.card .back{font-family:"Barlow Semi Condensed",sans-serif; font-size:2.3rem; font-weight:700; color:var(--accent)}
 .card .hint{display:block; color:var(--muted); font-size:.85rem; margin-top:14px; font-family:"Barlow",sans-serif; font-weight:400}
 @media (prefers-reduced-motion:no-preference){.card button{transition:transform .25s ease}.card button.flip{transform:rotateX(360deg)}}
 .empty{background:var(--surface); border:1.5px dashed var(--line); border-radius:8px; padding:22px; color:var(--muted)}
@@ -149,22 +158,33 @@ td.num,th.num{text-align:right; font-variant-numeric:tabular-nums}
 .lesson table{margin:4px 0 16px; font-size:.97rem}
 .lesson td:first-child{font-weight:600; white-space:nowrap; padding-right:14px}
 .lesson .tw{overflow-x:auto}
-.hook{border-left:4px solid var(--magenta); background:var(--surface); padding:10px 14px; border-radius:0 8px 8px 0; margin:6px 0 14px}
-.hook b{color:var(--magenta)}
+.hook{border-left:4px solid var(--flag); background:var(--surface); padding:10px 14px; border-radius:0 8px 8px 0; margin:6px 0 14px}
+.hook b{color:var(--flag)}
 .lnum{font-family:"Barlow Semi Condensed",sans-serif; font-weight:700; font-size:1.2rem; width:28px; flex:none; color:var(--muted)}
-.lrow.next{box-shadow:inset 4px 0 0 var(--blue)}
+.lrow.next{box-shadow:inset 4px 0 0 var(--accent)}
 .lrow .done{color:var(--good); font-weight:600}
-.mode.course{border-left:6px solid var(--magenta)}
-.badge{margin-left:8px; font-size:.75rem; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--blue); border:1.5px solid var(--blue); border-radius:4px; padding:1px 6px}
+.mode.course{border-left:6px solid var(--accent)}
+.badge{margin-left:8px; font-size:.75rem; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--accent); border:1.5px solid var(--accent); border-radius:4px; padding:1px 6px}
 .fig{background:var(--surface); border:1.5px dashed var(--line); border-radius:8px; padding:10px 14px; margin:-6px 0 18px; font-size:.95rem; color:var(--muted)}
-.fig a{color:var(--blue); font-weight:600; margin-left:4px}
-.foot a{color:var(--blue)}
+.fig a{color:var(--accent); font-weight:600; margin-left:4px}
+.foot a{color:var(--accent)}
 .figimg{margin:-6px 0 18px; overflow-x:auto}
 .figimg img{display:block; max-width:100%; height:auto; border:1.5px solid var(--line); border-radius:6px; background:#fff}
-.mode.course .go{color:var(--magenta)}
+.mode.course .go{color:var(--accent)}
 </style>
 </head>
 <body>
+<header class="top">
+  <div class="top-in">
+    <button class="brand" id="brand" aria-label="Part 107 Study Tool, home"><img src="assets/logo.png" alt="" width="272" height="325"><span>PART 107 STUDY TOOL</span></button>
+    <nav class="tabs" id="tabs" aria-label="Sections">
+      <button class="tab" data-tab="learn">Learn</button>
+      <button class="tab" data-tab="cards">Flashcards</button>
+      <button class="tab" data-tab="drill">Drill</button>
+      <button class="tab" data-tab="test">Test Yourself</button>
+    </nav>
+  </div>
+</header>
 <main id="app"></main>
 <script>
 const AREAS = {
@@ -692,8 +712,6 @@ function start(mode, area){
     ids = shuffle(Q.filter(q=>q[1]===area && ok(q)).map(q=>q[0]));
   } else if(mode==="lesson"){
     ids = shuffle(LMAP[area].q.filter(id=>QMAP[id] && ok(QMAP[id]))).slice(0,8);
-  } else if(mode==="faa"){
-    ids = Q.filter(q=>q[5] && q[5].s==="faa" && ok(q)).map(q=>q[0]);
   } else if(mode==="review"){
     ids = shuffle(P.misses.filter(id=>QMAP[id]));
   }
@@ -710,7 +728,7 @@ function tick(){
   if(el){ const m=Math.floor(left/60000), s=Math.floor(left%60000/1000); el.textContent=`${m}:${String(s).padStart(2,"0")}`; el.classList.toggle("low", left<10*60000); }
   if(left<=0){ clearInterval(timerId); finish(); }
 }
-const modeName = m => ({test:"Full practice test", quick:"Quick 10", drill:"Topic drill", review:"Review misses", lesson:"Lesson quiz", faa:"FAA sample questions"}[m]);
+const modeName = m => ({test:"Full practice test", quick:"Quick 10", drill:"Topic drill", review:"Your misses", lesson:"Lesson quiz"}[m]);
 
 function renderQ(){
   const it = S.items[S.idx], q = QMAP[it.id], A = AREAS[q[1]];
@@ -775,6 +793,7 @@ function confirmSubmit(){
 }
 function finish(){
   clearInterval(timerId);
+  S.finished = true;
   const answered = S.mode==="test" ? S.items : S.items.filter(i=>i.chosen!==null);
   if(S.mode==="test") answered.forEach(i=>record(i.id, i.chosen===0));
   const right = answered.filter(i=>i.chosen===0).length;
@@ -809,12 +828,12 @@ function results(answered, right){
     <table><thead><tr><th>Area</th><th class="num">Correct</th><th class="num">Score</th></tr></thead><tbody>${rows}</tbody></table>
     ${S.mode==="lesson"
       ? `<div class="nav" style="margin-bottom:26px">${nextLesson()? `<button class="btn" id="nextl">Next lesson: ${esc(nextLesson().title)}</button>`:""}<button class="btn ghost" id="again">Retake this quiz</button><button class="btn ghost" id="reread">Reread the lesson</button><button class="link" id="home">All lessons</button></div>`
-      : `<div class="nav" style="margin-bottom:26px"><button class="btn" id="again">Start another</button><button class="btn ghost" id="home">Back to overview</button></div>`}
+      : `<div class="nav" style="margin-bottom:26px"><button class="btn" id="again">Start another</button><button class="btn ghost" id="home">Back to ${({learn:"Learn",cards:"Flashcards",drill:"Drill",test:"Test Yourself"})[TAB]}</button></div>`}
     ${misses? `<h2>Questions you missed</h2>${misses}` : `<p>No misses. Nice work.</p>`}`;
   $("#again").onclick = ()=> start(S.mode, S.area);
   if(S.mode==="lesson"){
     const cur = S.area;
-    $("#home").onclick = course;
+    $("#home").onclick = ()=> go("learn");
     $("#reread").onclick = ()=> lesson(cur, 0);
     if($("#nextl")) $("#nextl").onclick = ()=> lesson(nextLesson().id, 0);
   } else $("#home").onclick = home;
@@ -839,29 +858,131 @@ function renderCard(){
   $("#quit").onclick = home;
 }
 
-// ---------- course views ----------
-function course(){
-  S=null; clearInterval(timerId);
+// ---------- sections (tabs) ----------
+const TABS = ["learn","cards","drill","test"];
+let TAB = TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "learn";
+function setTabs(){
+  document.querySelectorAll("#tabs .tab").forEach(t=>{
+    if(t.dataset.tab===TAB) t.setAttribute("aria-current","page"); else t.removeAttribute("aria-current");
+  });
+}
+function leaveOk(){
+  if(S && S.mode==="test" && !S.finished && S.items.some(i=>i.chosen!==null))
+    return confirm("Leave this practice test? Your answers so far won't be scored.");
+  return true;
+}
+function go(tab){
+  if(!leaveOk()) return;
+  TAB = tab;
+  try{ history.replaceState(null, "", "#"+tab); }catch(e){}
+  home();
+}
+function home(){
+  S=null; C=null; clearInterval(timerId);
+  setTabs();
+  ({learn:learnView, cards:cardsView, drill:drillView, test:testView})[TAB]();
+  window.scrollTo(0,0);
+}
+const statRow = items => `<div class="stats">${items.map(([v,l])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join("")}</div>`;
+function footer(figs){
+  return `${figs? `<p class="foot">${Q.filter(q=>q[5]&&q[5].fig).length} questions use figures from the FAA testing supplement, like the real test. Keep <a href="${SUPP}" target="_blank" rel="noopener">the supplement</a> open in another tab. They’re currently <b>${P.figs===false?"hidden":"included"}</b>. <button class="link" id="figs">${P.figs===false?"Include them":"Hide them for now"}</button></p>`:""}
+    <p class="foot" style="margin-top:${figs?10:40}px">Your progress saves in this browser only. <button class="link" id="reset">Reset progress</button></p>`;
+}
+function wireFooter(){
+  if($("#figs")) $("#figs").onclick = ()=>{ P.figs = (P.figs===false); save(); home(); };
+  $("#reset").onclick = ()=>{ if(confirm("Clear all saved progress, including lessons and test history?")){ P={stats:{},misses:[],history:[],lessons:{}}; save(); home(); } };
+}
+
+// Learn: the guided course
+function learnView(){
   const done = LESSONS.filter(l=>P.lessons[l.id] && P.lessons[l.id].done).length;
   const nx = nextLesson();
   app.innerHTML = `
-    <button class="link" id="back">Back to overview</button>
-    <h1 style="margin-top:14px">Guided course</h1>
-    <p class="sub">${LESSONS.length} short lessons. Each is a few pages of reading, then a quiz on just that lesson. Go in order, one or two a day; anything you miss goes to your review list.</p>
-    <div class="stats"><div class="stat"><b>${done} / ${LESSONS.length}</b><span>lessons done</span></div>${nx? `<div class="stat"><b>${LESSONS.indexOf(nx)+1}</b><span>up next</span></div>`:""}</div>
+    <div class="eyebrow">Learn</div>
+    <h1>Guided course</h1>
+    <p class="sub">${LESSONS.length} short lessons covering everything on the test. Each is a few pages of reading, then a quiz on just that lesson. Go in order, one or two a day; anything you miss goes to your misses list in Drill.</p>
+    ${statRow([[`${done} / ${LESSONS.length}`,"lessons done"], [nx? LESSONS.indexOf(nx)+1 : "✓", nx? "up next":"course complete"], [`${Q.length}`,"questions in the bank"]])}
+    <div class="modes"><button class="mode course" id="coursebtn"><span><strong>${!nx? "Guided course complete" : done? `Continue: lesson ${LESSONS.indexOf(nx)+1} of ${LESSONS.length}` : "Start the guided course"}</strong><small>${nx? esc(nx.title) : "Reread any lesson below, or head to Test Yourself for a full practice test."}</small></span><span class="go">${nx?(done?"Continue":"Start"):""}</span></button></div>
+    <h2>All lessons</h2>
     <div class="areas">${LESSONS.map((l,i)=>{
       const st = P.lessons[l.id], a = AREAS[l.area], isNext = nx && nx.id===l.id;
       return `<div class="area lrow ${isNext?"next":""}">
         <div class="name"><span class="lnum">${i+1}</span><span>${esc(l.title)}<br><span class="meta"><span class="dot" style="display:inline-block;width:9px;height:9px;margin-right:6px;background:${a.color}"></span>${a.name}, ${l.steps.length} pages</span></span></div>
         <div class="barwrap acc">${st? `<span class="done">Done</span>, best quiz ${st.best}%`:""}</div>
         <button class="btn ${isNext?"":"ghost"}" data-lesson="${l.id}">${st?"Review":"Start"}</button>
-      </div>`;}).join("")}</div>`;
-  $("#back").onclick = home;
+      </div>`;}).join("")}</div>
+    ${footer(false)}`;
+  $("#coursebtn").onclick = ()=>{ if(nx) lesson(nx.id,0); };
   app.querySelectorAll("[data-lesson]").forEach(b=>b.onclick=()=>lesson(b.dataset.lesson, 0));
-  window.scrollTo(0,0);
+  wireFooter();
 }
+
+// Flashcards
+function cardsView(){
+  app.innerHTML = `
+    <div class="eyebrow">Flashcards</div>
+    <h1>Key numbers</h1>
+    <p class="sub">The limits, distances, deadlines and figures the test loves to ask about. Say the answer out loud, then flip the card to check.</p>
+    ${statRow([[CARDS.length,"cards in the deck"]])}
+    <div class="modes"><button class="mode course" id="startcards"><span><strong>Study the deck</strong><small>All ${CARDS.length} cards in a random order.</small></span><span class="go">Start</span></button></div>
+    <details class="ref"><summary>See every card as a cheat sheet</summary>
+      <table><tbody>${CARDS.map(c=>`<tr><td>${esc(c[0])}</td><td class="num"><b>${esc(c[1])}</b></td></tr>`).join("")}</tbody></table>
+    </details>
+    ${footer(false)}`;
+  $("#startcards").onclick = cards;
+  wireFooter();
+}
+
+// Drill: one test area at a time, plus your misses
+function drillView(){
+  const o = overall();
+  const nm = P.misses.filter(id=>QMAP[id]).length;
+  const areaRows = Object.entries(AREAS).map(([k,a])=>{
+    const ac = areaAcc(k), cnt = Q.filter(q=>q[1]===k && ok(q)).length;
+    return `<div class="area">
+      <div class="name"><span class="dot" style="background:${a.color}"></span><span>${a.name}<br><span class="meta">${a.weight}% of the test, ${cnt} questions</span></span></div>
+      <div class="barwrap"><div class="bar"><i style="width:${ac.pct??0}%;background:${a.color}"></i></div><div class="acc">${ac.pct===null?"Not started":ac.pct+"% correct"}</div></div>
+      <button class="btn ghost" data-drill="${k}">Drill</button>
+    </div>`;
+  }).join("");
+  app.innerHTML = `
+    <div class="eyebrow">Drill</div>
+    <h1>Practice by topic</h1>
+    <p class="sub">Work through one test area at a time, with the answer and explanation right after each question. Any question you get wrong is saved to your misses.</p>
+    ${statRow([[`${o.uniq} / ${Q.length}`,"questions seen"],[o.pct===null?"—":o.pct+"%","overall accuracy"],[nm,"misses to work on"]])}
+    <h2>Test areas</h2>
+    <div class="areas" style="margin-bottom:14px">${areaRows}</div>
+    <div class="modes"><button class="mode misses" id="misses" ${nm?"":"disabled"}><span><strong>Work on your misses</strong><small>${nm? `${nm} question${nm>1?"s":""} you got wrong, from any section. Answer one correctly to clear it.`:"Nothing here yet. Questions you get wrong anywhere on the site will collect here."}</small></span><span class="go">${nm?"Start":""}</span></button></div>
+    ${footer(true)}`;
+  app.querySelectorAll("[data-drill]").forEach(b=>b.onclick=()=>start("drill", b.dataset.drill));
+  $("#misses").onclick = ()=> start("review");
+  wireFooter();
+}
+
+// Test Yourself: Quick 10 and the full timed test
+function testView(){
+  const tests = P.history.filter(h=>h.mode==="test");
+  const pcts = tests.map(h=>Math.round(h.right/h.total*100));
+  const last = tests.slice(0,5);
+  app.innerHTML = `
+    <div class="eyebrow">Test Yourself</div>
+    <h1>Check your readiness</h1>
+    <p class="sub">The real test is 60 questions in 2 hours, and you need 70% to pass. Aim for 85% or better on two full practice tests in a row before test day.</p>
+    ${statRow([[tests.length,"full tests taken"],[pcts.length? pcts[0]+"%":"—","last score"],[pcts.length? Math.max(...pcts)+"%":"—","best score"]])}
+    <div class="modes">
+      <button class="mode" data-mode="quick"><span><strong>Quick 10</strong><small>Ten random questions from every area, with the answer and explanation after each one.</small></span><span class="go">Start</span></button>
+      <button class="mode course" data-mode="test"><span><strong>Full practice test</strong><small>60 questions weighted by area like the real exam, a 2-hour timer, and results only at the end.</small></span><span class="go">Start</span></button>
+    </div>
+    ${last.length? `<h2>Recent full tests</h2><ul class="history">${last.map(h=>{const p=Math.round(h.right/h.total*100);return `<li><span>${new Date(h.d).toLocaleDateString(undefined,{month:"short",day:"numeric"})}</span><span class="${p>=70?"pass":"fail"}">${p}% (${h.right}/${h.total})</span></li>`}).join("")}</ul>`:""}
+    ${footer(true)}`;
+  app.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>start(b.dataset.mode));
+  wireFooter();
+}
+
+// ---------- lesson pages ----------
 function lesson(id, step){
   S=null; clearInterval(timerId);
+  TAB="learn"; setTabs();
   const l = LMAP[id], st = l.steps[step], a = AREAS[l.area], last = step===l.steps.length-1;
   const nq = Math.min(8, l.q.filter(x=>QMAP[x]).length);
   app.innerHTML = `
@@ -871,57 +992,13 @@ function lesson(id, step){
     <div class="lesson">${st[1]}</div>
     <div class="nav"><button class="btn ghost" id="prev" ${step===0?"disabled":""}>Back</button><button class="link" id="quit">All lessons</button><button class="btn" id="next">${last? `Take the quiz (${nq} questions)`:"Next page"}</button></div>`;
   $("#prev").onclick = ()=> lesson(id, step-1);
-  $("#quit").onclick = course;
+  $("#quit").onclick = ()=> go("learn");
   $("#next").onclick = ()=> last? start("lesson", id) : lesson(id, step+1);
   window.scrollTo(0,0);
 }
 
-// ---------- home ----------
-function home(){
-  S=null; clearInterval(timerId);
-  const o = overall();
-  const nm = P.misses.filter(id=>QMAP[id]).length;
-  const last = P.history.filter(h=>h.mode==="test").slice(0,5);
-  const areaRows = Object.entries(AREAS).map(([k,a])=>{
-    const ac = areaAcc(k), cnt = Q.filter(q=>q[1]===k).length;
-    return `<div class="area">
-      <div class="name"><span class="dot" style="background:${a.color}"></span><span>${a.name}<br><span class="meta">${a.weight}% of the test, ${cnt} questions here</span></span></div>
-      <div class="barwrap"><div class="bar"><i style="width:${ac.pct??0}%;background:${a.color}"></i></div><div class="acc">${ac.pct===null?"Not started":ac.pct+"% correct"}</div></div>
-      <button class="btn ghost" data-drill="${k}">Drill</button>
-    </div>`;
-  }).join("");
-  app.innerHTML = `
-    <h1>Part 107 practice</h1>
-    <p class="sub">${Q.length} questions across the five UAG test areas, with full tests weighted like the real exam. Your progress saves in this browser.</p>
-    <div class="stats">
-      <div class="stat"><b>${o.uniq} / ${Q.length}</b><span>questions seen</span></div>
-      <div class="stat"><b>${o.pct===null?"—":o.pct+"%"}</b><span>overall accuracy</span></div>
-      <div class="stat"><b>${nm}</b><span>misses to review</span></div>
-      <div class="stat"><b>${last.length? Math.round(last[0].right/last[0].total*100)+"%":"—"}</b><span>last full test</span></div>
-    </div>
-    <div class="modes">
-      ${(()=>{ const nx=nextLesson(), dn=LESSONS.filter(l=>P.lessons[l.id]&&P.lessons[l.id].done).length;
-        return `<button class="mode course" id="coursebtn"><span><strong>${!nx? "Guided course complete" : dn? `Continue the course: lesson ${LESSONS.indexOf(nx)+1} of ${LESSONS.length}` : "Start the guided course"}</strong><small>${nx? `${esc(nx.title)}. Short lessons, each followed by a quiz on what you just read.` : "Reread any lesson, or switch to full practice tests."}</small></span><span class="go">${nx?(dn?"Continue":"Start"):"Open"}</span></button>
-        <p style="margin:-2px 0 6px"><button class="link" id="alllessons">See all ${LESSONS.length} lessons</button></p>`; })()}
-      <button class="mode" data-mode="test"><span><strong>Take a full practice test</strong><small>60 questions weighted by area, a 2-hour timer, and results only at the end, like test day.</small></span><span class="go">Start</span></button>
-      <button class="mode" data-mode="faa"><span><strong>FAA sample questions</strong><small>The FAA’s ${Q.filter(q=>q[5]&&q[5].s==="faa").length} official sample questions, in their original wording and order, with an explanation after each.</small></span><span class="go">Start</span></button>
-      <button class="mode" data-mode="quick"><span><strong>Quick 10</strong><small>Ten random questions with the answer and explanation after each one.</small></span><span class="go">Start</span></button>
-      <button class="mode" data-mode="review" ${nm?"":"disabled"}><span><strong>Review your misses</strong><small>${nm? `${nm} question${nm>1?"s":""} you got wrong. Answer one correctly to clear it.`:"Questions you get wrong will collect here."}</small></span><span class="go">${nm?"Start":""}</span></button>
-      <button class="mode" data-mode="cards"><span><strong>Key numbers flashcards</strong><small>${CARDS.length} cards for the limits, deadlines and figures the test loves.</small></span><span class="go">Start</span></button>
-    </div>
-    <h2>Drill one area</h2>
-    <div class="areas">${areaRows}</div>
-    ${last.length? `<h2>Recent full tests</h2><ul class="history">${last.map(h=>{const p=Math.round(h.right/h.total*100);return `<li><span>${new Date(h.d).toLocaleDateString(undefined,{month:"short",day:"numeric"})}</span><span class="${p>=70?"pass":"fail"}">${p}% (${h.right}/${h.total})</span></li>`}).join("")}</ul>`:""}
-    <p class="foot">${Q.filter(q=>q[5]&&q[5].fig).length} questions use figures from the FAA testing supplement, like the real test. Keep <a href="${SUPP}" target="_blank" rel="noopener">the supplement</a> open in another tab. They’re currently <b>${P.figs===false?"hidden":"included"}</b>. <button class="link" id="figs">${P.figs===false?"Include them":"Hide them for now"}</button></p>
-    <p class="foot" style="margin-top:10px"><button class="link" id="reset">Reset progress</button></p>`;
-  app.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{ const m=b.dataset.mode; if(m==="cards") cards(); else start(m); });
-  app.querySelectorAll("[data-drill]").forEach(b=>b.onclick=()=>start("drill", b.dataset.drill));
-  $("#coursebtn").onclick = ()=>{ const nx=nextLesson(); nx? lesson(nx.id,0) : course(); };
-  $("#alllessons").onclick = course;
-  $("#figs").onclick = ()=>{ P.figs = (P.figs===false); save(); home(); };
-  $("#reset").onclick = ()=>{ if(confirm("Clear all saved progress?")){ P={stats:{},misses:[],history:[]}; save(); home(); } };
-  window.scrollTo(0,0);
-}
+document.querySelectorAll("#tabs .tab").forEach(t=>t.onclick=()=>go(t.dataset.tab));
+$("#brand").onclick = ()=> go("learn");
 home();
 </script>
 </body>
